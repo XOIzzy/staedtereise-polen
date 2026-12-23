@@ -35,7 +35,7 @@ function seitenwechsel() {
   const seite = seiten.find(el => el.dataset.page === ziel) || seiten[0];
   const wechsel = seite.hidden;
   for (const el of seiten) el.hidden = el !== seite;
-  const aktiv = ["staedte","team","quiz"].includes(ziel) ? ziel :
+  const aktiv = ["staedte","karte","team","quiz"].includes(ziel) ? ziel :
     (seite.dataset.page === "start" ? "start" : "staedte");
   for (const link of menu.querySelectorAll("a")) {
     if (link.dataset.nav === aktiv) link.setAttribute("aria-current","location");
@@ -84,6 +84,7 @@ const dialog = document.querySelector("dialog");
 document.querySelectorAll(".zoom").forEach(taste => {
   taste.addEventListener("click", () => {
     const foto = taste.querySelector("img");
+    dialog.classList.toggle("symbolansicht", taste.classList.contains("zeichen"));
     dialog.querySelector("img").src = foto.src;
     dialog.querySelector("img").alt = foto.alt;
     dialog.querySelector("figcaption").textContent = foto.alt;

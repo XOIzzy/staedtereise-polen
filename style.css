@@ -333,3 +333,97 @@ footer { border-top:1px solid var(--linie); background:var(--flaeche) }
   html { scroll-behavior:auto }
   *,*::before,*::after { transition:none !important; animation:none !important }
 }
+
+
+/* Polenkarte und Wappen */
+.atlas,.symbolreihe {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  align-items:center; gap:clamp(34px,6vw,102px);
+  border-top:1px solid var(--linie);
+  padding-block:clamp(48px,5vw,84px);
+  scroll-margin-top:10px;
+}
+.atlas { grid-template-columns:minmax(0,1fr) minmax(0,1fr); margin-bottom:10px }
+.atlas h2,.symbolreihe h2 { margin:13px 0 20px; text-wrap:balance }
+.atlas h2 em { display:inline-block }
+.landtext>p,.stadtzeichen p { text-wrap:pretty; max-width:52ch }
+.kartenhilfe,.kartenlink { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; color:var(--akzent); line-height:1.45; margin-top:17px }
+.kartenlink { display:inline-flex; min-height:40px }
+.kartenlink:hover { text-decoration:underline; text-underline-offset:5px }
+.landkarte { position:relative; border-radius:17px; overflow:hidden; background:#fffdea; box-shadow:0 12px 32px #0001; isolation:isolate }
+.grundkarte { width:100%; height:auto; display:block; object-fit:contain; aspect-ratio:960/934 }
+.marken { position:absolute; inset:0; width:100%; height:100%; display:block }
+.stadtpunkt { cursor:pointer; outline:none }
+.stadtpunkt .schild,.stadtpunkt text,.stadtpunkt .kern { transition:fill .16s }
+.stadtpunkt:hover .schild,.stadtpunkt:focus .schild { fill:#f9cf8c; stroke:#102c38; stroke-width:5px }
+.stadtpunkt:hover text,.stadtpunkt:focus text { fill:#0b2029 }
+.stadtpunkt:hover .kern,.stadtpunkt:focus .kern { fill:#fff }
+.stadtpunkt:focus-visible .schild { stroke-width:8px }
+.kartenbild { min-width:0; width:100%; max-width:630px; justify-self:center }
+.kartenbild figcaption { margin-top:10px; text-align:center; font-size:13px }
+.kartenbild figcaption a { font-weight:400 }
+.landfarben { font-size:15px; margin-top:16px }
+.symbolreihe { border-top:0; border-bottom:1px solid var(--linie); padding-block:clamp(34px,3.8vw,68px) }
+.symbolreihe h2 { font-size:clamp(34px,3.1vw,49px) }
+.symbole { display:grid; grid-template-columns:4fr 6fr; gap:clamp(12px,1.4vw,25px); min-width:0 }
+.symbole figure { min-width:0 }
+.landtext .symbole { margin-top:32px; max-width:430px }
+.zeichen {
+  aspect-ratio:auto; height:clamp(164px,16vw,247px); position:relative;
+  border-radius:13px; background:#f7f3e8; border:1px solid #c1ac8140;
+  display:flex; align-items:center; justify-content:center;
+}
+.landtext .zeichen { height:clamp(135px,12vw,165px) }
+.zeichen img { height:82%; width:87%; object-fit:contain; transition:transform .28s }
+.zeichen.flagge img { width:83%; height:auto; max-height:78%; box-shadow:0 3px 12px #1627372e }
+.zeichen span { width:26px; height:26px; right:6px; bottom:6px; background:#102733; border-color:#fff8; font-size:12px }
+.symbole figcaption { margin-top:10px; text-align:center; color:var(--titel); font:normal clamp(17px,1.35vw,22px)/1.3 var(--serif) }
+dialog.symbolansicht img { width:min(660px,88vw); height:min(64svh,575px); object-fit:contain; padding:clamp(26px,5vw,53px); background:#faf6ec }
+dialog.symbolansicht button { background:var(--sea) }
+dialog.symbolansicht button:hover { background:var(--gold) }
+dialog.symbolansicht figcaption { max-width:min(660px,88vw); line-height:1.5 }
+.credits h3 { margin:22px 0 13px; font-size:25px }
+.credits li>span:last-child { text-align:right }
+@media(max-width:1000px) {
+  .atlas { gap:28px; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) }
+  .atlas h2 { font-size:39px }
+  .symbolreihe { gap:26px }
+  .landtext .zeichen { height:120px }
+  .symbolreihe .zeichen { height:146px }
+  .kopf nav { gap:clamp(14px,2.1vw,26px) }
+  .modus { margin-left:20px }
+  .stadtzeichen p,.landtext>p { font-size:16px }
+}
+@media(min-width:681px) and (max-width:760px) {
+  .breite.kopf { width:94% }
+  .kopf nav { gap:14px; font-size:14px }
+  .logo { font-size:20px }
+  .modus { margin-left:12px }
+}
+@media(max-width:790px) {
+  .atlas,.symbolreihe { grid-template-columns:minmax(0,1fr); gap:26px; padding-block:38px }
+  .landtext { display:contents }
+  .atlas { gap:0 }
+  .atlas h2 { margin-bottom:14px }
+  .atlas .kartenbild { grid-row:5; margin-top:19px; margin-bottom:28px; max-width:510px }
+  .landtext .symbole { grid-row:6; margin-top:0; width:100%; max-width:510px; justify-self:center }
+  .atlas .landfarben { grid-row:7; justify-self:center; font-size:15px; max-width:510px }
+  .stadtzeichen p,.landtext>p { max-width:100% }
+  .symbole { width:100%; max-width:510px; justify-self:center }
+  .symbole .zeichen,.landtext .zeichen,.symbolreihe .zeichen { height:clamp(122px,36vw,190px) }
+  .zeichen span { width:24px; height:24px; right:4px; bottom:4px }
+  .karte p { hyphens:auto }
+}
+@media(max-width:680px) {
+  .modus { margin-left:5px }
+  .kopf nav { gap:0 }
+  .credits li>span:last-child { grid-area:1/2/2/3; max-width:33vw; font-size:13px }
+  .credits li span:nth-child(2) { grid-area:2/1/3/3 }
+  .kartenhilfe { align-items:flex-start }
+  .atlas h2 { font-size:clamp(33px,8.5vw,42px) }
+  .kartenbild figcaption { font-size:12px }
+  .symbolreihe h2 { font-size:32px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .stadtpunkt .schild,.stadtpunkt text,.stadtpunkt .kern,.zeichen img { transition:none }
+}

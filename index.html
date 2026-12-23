@@ -24,6 +24,7 @@
         <nav id="menu" aria-label="Hauptnavigation">
           <a href="index.html" data-nav="start">Start</a>
           <a href="index.html#staedte" data-nav="staedte">Städte</a>
+          <a href="index.html#karte" data-nav="karte">Karte</a>
           <a href="index.html#quiz" data-nav="quiz">Reisequiz</a>
           <a href="index.html#team" data-nav="team">Team</a>
         </nav>
@@ -69,6 +70,76 @@
             <p>Eine Ritterburg am Ufer der Nogat, ein Saal voll steinerner Äste und ein versteckter Name.</p>
           </a>
         </div>
+      </section>
+      
+      <section id="karte" class="breite atlas" aria-labelledby="kartenkopf">
+        <div class="landtext">
+          <span class="rubrik">Polen &nbsp; / &nbsp; <span lang="pl">Polska</span></span>
+          <h2 id="kartenkopf">Wo liegen <em>die Städte?</em></h2>
+          <p>Von Poznań an der Warthe geht es nach Nordosten bis Toruń an der Weichsel. Weiter nördlich liegt Malbork an der Nogat, nahe der Ostseeküste.</p>
+          <p class="kartenhilfe"><svg aria-hidden="true" class="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg> Wähle eine Stadt auf der Karte, um sie zu entdecken.</p>
+          <div class="symbole">
+              <figure>
+                <button type="button" class="zoom zeichen wappen" aria-label="Staatswappen Polens vergrößern">
+                  <img src="bilder/polen-wappen.png" width="500" height="591" alt="Staatswappen Polens – Ein weißer Adler mit goldener Krone auf rotem Schild" loading="lazy">
+                  <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 4h6v6m-16 4v6h6M20 4l-6 6M4 20l6-6"/></svg></span>
+                </button>
+                <figcaption>Staatswappen</figcaption>
+              </figure>
+              <figure>
+                <button type="button" class="zoom zeichen flagge" aria-label="Nationalflagge Polens vergrößern">
+                  <img src="bilder/polen-flagge.png" width="960" height="600" alt="Nationalflagge Polens – Zwei gleich breite Streifen, oben weiß und unten rot" loading="lazy">
+                  <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 4h6v6m-16 4v6h6M20 4l-6 6M4 20l6-6"/></svg></span>
+                </button>
+                <figcaption>Nationalflagge</figcaption>
+              </figure>
+            </div>
+          <p class="landfarben">Auf dem roten Schild trägt der weiße Adler eine goldene Krone. Die Farben von Adler und Schild findest du auf der polnischen Flagge wieder.</p>
+        </div>
+        <figure class="kartenbild">
+          <div class="landkarte">
+            <img class="grundkarte" src="bilder/karte.png" width="960" height="934" loading="lazy" alt="Polen mit den Grenzen der Woiwodschaften. Poznań liegt im Westen, Toruń nordöstlich davon und Malbork weiter im Norden.">
+            <svg class="marken" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 934" role="group" aria-label="Stadtseiten auf der Polenkarte" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">
+              <text x="126" y="80" fill="#235971" font-size="42" font-family="Georgia, serif" font-style="italic">Ostsee</text>
+              <text x="480" y="664" fill="#51452f" stroke="#fffde7" stroke-width="8" paint-order="stroke" font-size="50" font-family="Georgia, serif" letter-spacing="12">POLEN</text>
+              <g transform="translate(647.04 426.8)">
+                <circle r="13" stroke="#fffde7" stroke-width="5" fill="#5a5650"/>
+                <text x="0" y="60" fill="#443e35" stroke="#fffde7" stroke-width="9" paint-order="stroke" font-size="39">Warschau</text>
+              </g>
+              <a class="stadtpunkt" href="poznan.html" aria-label="Stadtseite von Poznań öffnen" transform="translate(280.82 401.34)">
+                <title>Poznań entdecken</title>
+                <circle r="49" fill="transparent"/>
+                <path d="M0 0V60" stroke="#102c38" stroke-width="6" fill="none"/>
+                <circle r="30" fill="#b48648" opacity=".25"/>
+                <circle r="20" fill="#102c38" stroke="#fffdf3" stroke-width="5"/>
+                <circle class="kern" r="10" fill="#f3bf72"/>
+                <rect class="schild" x="-124" y="51" rx="19" width="248" height="84" fill="#102c38"/>
+                <text x="0.0" y="107" font-size="43" font-weight="600" fill="#fffaf0">Poznań</text>
+              </a>
+              <a class="stadtpunkt" href="torun.html" aria-label="Stadtseite von Toruń öffnen" transform="translate(430.49 314.15)">
+                <title>Toruń entdecken</title>
+                <circle r="49" fill="transparent"/>
+                <path d="M0 0H50" stroke="#102c38" stroke-width="6" fill="none"/>
+                <circle r="30" fill="#b48648" opacity=".25"/>
+                <circle r="20" fill="#102c38" stroke="#fffdf3" stroke-width="5"/>
+                <circle class="kern" r="10" fill="#f3bf72"/>
+                <rect class="schild" x="45" y="-42" rx="19" width="204" height="84" fill="#102c38"/>
+                <text x="147.0" y="14" font-size="43" font-weight="600" fill="#fffaf0">Toruń</text>
+              </a>
+              <a class="stadtpunkt" href="malbork.html" aria-label="Stadtseite von Malbork öffnen" transform="translate(468.93 167.27)">
+                <title>Malbork entdecken</title>
+                <circle r="49" fill="transparent"/>
+                <path d="M0 0H50" stroke="#102c38" stroke-width="6" fill="none"/>
+                <circle r="30" fill="#b48648" opacity=".25"/>
+                <circle r="20" fill="#102c38" stroke="#fffdf3" stroke-width="5"/>
+                <circle class="kern" r="10" fill="#f3bf72"/>
+                <rect class="schild" x="45" y="-42" rx="19" width="263" height="84" fill="#102c38"/>
+                <text x="176.5" y="14" font-size="43" font-weight="600" fill="#fffaf0">Malbork</text>
+              </a>
+            </svg>
+          </div>
+          <figcaption>Grundkarte von <a href="https://commons.wikimedia.org/wiki/File:Poland_location_map.svg" rel="noopener noreferrer" target="_blank">NordNordWest</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
+        </figure>
       </section>
       <section class="breite quiz" id="quiz" aria-label="Reisequiz">
         <div class="quizrahmen">
@@ -131,6 +202,21 @@
         </div>
         <details class="credits">
           <summary>Bildnachweise und Lizenzen <svg aria-hidden="true" class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <h3>Karte, Wappen und Flaggen</h3>
+          <p>Ortskoordinaten von GeoNames (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>) für <a href="https://www.geonames.org/3088171/poznan.html" target="_blank" rel="noopener noreferrer">Poznań<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a> · <a href="https://www.geonames.org/3083271/torun.html" target="_blank" rel="noopener noreferrer">Toruń<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a> · <a href="https://www.geonames.org/3092472/malbork.html" target="_blank" rel="noopener noreferrer">Malbork<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a> · <a href="https://www.geonames.org/756135/warsaw.html" target="_blank" rel="noopener noreferrer">Warschau<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>. Die Grundkarte ist um Ortsmarkierungen und Beschriftungen ergänzt. Die Karte mit Beschriftung steht unter <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>.</p>
+          <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Poland_location_map.svg" target="_blank" rel="noopener noreferrer">Polenkarte<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>NordNordWest</span><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Poland-official.svg" target="_blank" rel="noopener noreferrer">Staatswappen Polens<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Mareklug</span><span>Gemeinfrei</span></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg" target="_blank" rel="noopener noreferrer">Nationalflagge Polens<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Wikimedia Commons</span><span>Gemeinfrei</span></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Herb_Poznan.svg" target="_blank" rel="noopener noreferrer">Stadtwappen von Poznań<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Jerzy Bąk · Stadt Poznań</span><span>Gemeinfrei</span></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:POL_Pozna%C5%84_flag.svg" target="_blank" rel="noopener noreferrer">Stadtflagge von Poznań<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Poznaniak</span><a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:POL_Toru%C5%84_COA.svg" target="_blank" rel="noopener noreferrer">Stadtwappen von Toruń<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Poznaniak</span><span>Gemeinfrei</span></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Flag_of_Toru%C5%84_%28colors%29.svg" target="_blank" rel="noopener noreferrer">Stadtflagge von Toruń<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Andrew J.Kurbiko</span><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:POL_Malbork_COA.svg" target="_blank" rel="noopener noreferrer">Stadtwappen von Malbork<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Poznaniak</span><span>Gemeinfrei</span></li>
+          <li><a href="https://edziennik.gdansk.uw.gov.pl/WDU_G/2025/2203/oryginal/akt.pdf#page=29" target="_blank" rel="noopener noreferrer">Stadtflagge von Malbork<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Stadtsatzung von Malbork · Anlage 3</span><span>Wappen von Poznaniak</span></li>
+          </ul>
+          <p>Die Angaben zu den Symbolen beziehen sich auf die Abbildungen. Hinweise zum Wappen gibt die <a href="https://torun.pl/pl/herb-torunia" target="_blank" rel="noopener noreferrer">Stadt Toruń<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>.</p>
+          <h3>Fotografien</h3>
           <p>Fotos über Wikimedia Commons. Die Links führen zum jeweiligen Original und zur Lizenz. Die Bilder erscheinen je nach Bildschirmgröße im Ausschnitt.</p>
           <ul>
           <li><a href="https://commons.wikimedia.org/wiki/File:Ratusz_w_Poznaniu_o_poranku_z_lotu_ptaka%2C_23.10.2025.jpg" target="_blank" rel="noopener noreferrer">Rathaus im Morgengrauen<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Lesiex</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
