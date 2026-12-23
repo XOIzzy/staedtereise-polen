@@ -1,95 +1,335 @@
+/* Städtereise Europa – Farben und Schrift */
 :root {
-  --dunkel: #1d3557;
-  --akzent: #e76f51;
-  --hell: #f6f4ef;
-  --text: #2b2d42;
+  color-scheme: dark;
+  --sea:#081720;
+  --papier:#0b1b25;
+  --flaeche:#112733;
+  --titel:#f9f4e9;
+  --text:#c0cdd1;
+  --akzent:#edc48b;
+  --linie:rgba(195,218,223,.2);
+  --gold:#f2ca93;
+  --serif:Georgia, "Times New Roman", serif;
+  --rand:clamp(22px,6.8vw,130px);
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: var(--hell);
-  color: var(--text);
-  line-height: 1.6;
+:root[data-mode="hell"] {
+  color-scheme:light;
+  --papier:#faf7f0;
+  --flaeche:#f0e9de;
+  --titel:#102832;
+  --text:#344e58;
+  --akzent:#83521e;
+  --linie:#cfcac0;
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 15px 30px;
-  background: var(--dunkel);
-  position: sticky;
-  top: 0;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+* { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:18px }
+body { margin:0; color:var(--text); background:var(--papier); font:17px/1.65 "Segoe UI",Arial,sans-serif }
+h1,h2,h3,p,ul,figure { margin:0 }
+h1,h2,h3 { font:400 1em/1.06 var(--serif); color:var(--titel); text-wrap:balance }
+h1 { font-size:clamp(78px,7.9vw,135px); letter-spacing:-.05em; line-height:.93; color:#fffaf0 }
+h1 em { display:block; font-size:.86em; color:var(--gold); letter-spacing:-.045em; padding:0 .12em .08em 0 }
+h2 { font-size:clamp(38px,3.8vw,65px); letter-spacing:-.042em }
+h2 em { color:var(--akzent) }
+h3 { font-size:clamp(30px,2.7vw,46px); letter-spacing:-.035em }
+a { color:inherit; text-decoration:none }
+button,summary { background:none; padding:0; color:inherit; font:inherit; border:0; cursor:pointer }
+button,a { -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+img { display:block; width:100%; height:100%; object-fit:cover }
+svg { flex-shrink:0; width:1.24em; height:1.24em; vertical-align:middle }
+[hidden] { display:none !important }
+::selection { color:#081720; background:#f2ca93 }
+:focus-visible { outline:3px solid #68c3ed; outline-offset:5px }
+main:focus, h3[tabindex]:focus { outline:none }
+.breite { width:min(calc(100% - var(--rand) * 2),1400px); margin-inline:auto }
+.skip { position:absolute; left:15px; top:-100px; z-index:8; background:var(--papier); padding:12px }
+.skip:focus { top:15px }
+.kreis,.modus,.menutaste,.zoom span {
+  width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
+  border:1px solid #ffffff66; transition:background .22s,color .22s,border-color .22s;
 }
-
-header a { color: white; text-decoration: none; }
-.logo { font-size: 22px; font-weight: bold; }
-nav { display: flex; gap: 20px; }
-nav a:hover { color: var(--akzent); }
-
-.hero {
-  background: linear-gradient(135deg, var(--dunkel), #457b9d);
-  color: white;
-  text-align: center;
-  padding: 90px 20px;
+.kreis:hover,.modus:hover,.zoom:hover span,.karte:hover .kreis { background:var(--gold); color:var(--sea); border-color:var(--gold) }
+.gold {
+  display:inline-flex; align-items:center; justify-content:center; gap:24px;
+  min-height:51px; padding:13px 24px; color:var(--sea); background:var(--gold);
+  border-radius:99px; font-size:16px; line-height:1.25; font-weight:650; transition:background .2s,transform .2s;
 }
-.hero h1 { margin: 0 0 10px; font-size: 44px; }
-.hero p { max-width: 600px; margin: 0 auto 25px; font-size: 18px; }
-.hero.klein { padding: 60px 20px; }
-
-.knopf {
-  display: inline-block;
-  background: var(--akzent);
-  color: white;
-  padding: 12px 24px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: transform 0.2s;
+.gold:hover { background:#ffdfaf; transform:translateY(-2px) }
+.rubrik,.polnisch,th {
+  display:block; font:650 12px/1.5 "Segoe UI",Arial,sans-serif;
+  text-transform:uppercase; letter-spacing:.16em; color:var(--akzent);
 }
-.knopf:hover { transform: scale(1.05); }
+.zeile { display:flex; align-items:center; gap:22px; margin-bottom:30px }
+.zeile span { flex:1; height:1px; background:var(--linie) }
+.zeile svg { width:20px; color:var(--akzent); margin-left:-14px }
 
-main { max-width: 1000px; margin: 0 auto; padding: 30px 20px 50px; }
-h2 { color: var(--dunkel); text-align: center; margin-top: 40px; }
-
-.karten { display: flex; flex-wrap: wrap; gap: 25px; }
-
-.karte {
-  flex: 1;
-  min-width: 260px;
-  background: white;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s;
+/* Navigation */
+header { position:absolute; top:0; width:100%; z-index:5; color:#fffaf0 }
+.kopf,.logo,.kopf nav { display:flex; align-items:center }
+.kopf { min-height:88px; border-bottom:1px solid #ffffff38 }
+.logo { gap:12px; font:normal clamp(23px,2vw,33px)/1 var(--serif); letter-spacing:-.036em; margin-right:auto }
+.logo svg { width:42px; height:42px; color:var(--gold) }
+.logo em { color:var(--gold) }
+.kopf nav { gap:clamp(18px,2.6vw,53px); font-size:16px; font-weight:500 }
+.kopf nav a { position:relative; padding:12px 0 }
+.kopf nav a::after {
+  content:""; position:absolute; height:2px; bottom:3px; left:0; right:0; background:var(--gold);
+  transition:transform .23s; transform:scaleX(0);
 }
-.karte:hover { transform: translateY(-5px); }
-.karte .farbe { height: 120px; background: linear-gradient(135deg, var(--akzent), #f4a261); }
-.karte h3 { margin: 15px 20px 5px; color: var(--dunkel); }
-.karte p { margin: 0 20px 15px; }
-.karte a { display: block; margin: 0 20px 20px; color: var(--akzent); font-weight: bold; }
+.kopf nav a:hover::after,.kopf nav a[aria-current]::after { transform:scaleX(1) }
+.modus { width:42px; height:42px; margin-left:clamp(24px,3.8vw,64px) }
+.menutaste,.modus .i-moon,[data-mode="hell"] .modus .i-sun,.menutaste .i-x { display:none }
+[data-mode="hell"] .modus .i-moon { display:inline-block }
 
-.stadt table { width: 100%; max-width: 500px; margin: 0 auto; border-collapse: collapse; background: white; }
-.stadt th, .stadt td { padding: 10px 15px; border-bottom: 1px solid #ddd; text-align: left; }
-.stadt th { width: 40%; color: var(--dunkel); }
+/* Großes Titelbild mit manuell wechselnden Ortsansichten */
+.titel { position:relative; isolation:isolate; color:white; background:var(--sea); overflow:hidden }
+.ansicht { position:absolute; inset:0 0 0 17%; z-index:-2; animation:einblenden .48s ease both }
+.ansicht img { object-position:50% 52% }
+.ansicht .foto-dach { object-position:50% 58% }
+.ansicht .foto-panorama { object-position:57% center }
+.titel::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#081720 0%,#081720 17%,#081720ed 23%,#081720a3 36%,#08172012 58%,transparent 80%),
+  linear-gradient(180deg,#06131fe6,rgba(6,19,31,.33) 22%,transparent 47%,#06131f1a 65%,#05131fe0 100%);
+}
+@keyframes einblenden { from {opacity:.55} to {opacity:1} }
+.buhne { position:relative; min-height:clamp(565px,70svh,790px); display:flex; align-items:center; padding:128px 0 58px }
+.titeltext { position:relative; z-index:1; max-width:52% }
+.titeltext p { max-width:min(100%,405px); line-height:1.52; font-size:clamp(17px,1.31vw,21px); color:#f2f2ef; margin:23px 0 29px; text-wrap:pretty; text-shadow:0 1px 5px #06131fb3 }
+.bilderwahl { position:absolute; right:0; bottom:40px; display:flex; flex-direction:column; gap:17px; align-items:end }
+.bildort,.wechsel,.zaehler { display:flex; align-items:center }
+.bildort { gap:7px; color:#fff; font-size:15px; text-shadow:0 1px 5px #000 }
+.bildort svg { color:var(--gold); width:17px }
+.bildort:hover { text-decoration:underline; text-underline-offset:5px }
+.wechsel { gap:19px }
+.wechsel .kreis { background-color:#06131f51 }
+.wechsel .kreis:hover { background-color:var(--gold) }
+.zaehler { font-size:14px; letter-spacing:.08em; gap:10px; font-variant-numeric:tabular-nums; color:#f7f7f7 }
+.zaehler b { color:var(--gold) }
+.zaehler span { width:58px; height:2px; background:#ffffff66 }
+.zaehler span::after { display:block; content:""; height:100%; width:var(--stand,33.33%); background:var(--gold); transition:width .25s }
 
-.tipps { display: flex; flex-wrap: wrap; gap: 20px; }
-.tipp { flex: 1; min-width: 220px; background: white; padding: 20px; border-radius: 12px; border-top: 5px solid var(--akzent); }
-.tipp h3 { margin-top: 0; color: var(--dunkel); }
+/* Stadtkarten */
+.ziele,.entdeckungen { padding-block:clamp(44px,4.2vw,75px) clamp(58px,6vw,105px) }
+.karten,.tipps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(19px,2vw,36px) }
+.karte { display:block; border-radius:12px }
+.motiv { aspect-ratio:1.33; border-radius:14px; position:relative; overflow:hidden; background:var(--flaeche) }
+.motiv img,.zoom img { transition:transform .75s cubic-bezier(.2,.6,.35,1) }
+.karte:hover img,.zoom:hover img { transform:scale(1.055) }
+.motiv::after { position:absolute; content:""; inset:0; background:linear-gradient(0deg,#02121df5,rgba(2,18,29,.6) 25%,transparent 63%) }
+.motiv .foto-markt { object-position:50% 38% }
+.motiv .foto-panorama { object-position:53% center }
+.ort,.motiv .kreis { position:absolute; z-index:1; bottom:clamp(16px,1.8vw,31px); color:#fff }
+.ort { left:clamp(16px,1.8vw,31px) }
+.ort .rubrik { color:#ffdbab; margin-bottom:4px; font-size:11px; text-shadow:0 1px 4px #081720 }
+.ort h3 { font-size:clamp(33px,3.2vw,54px); color:#fffaf0 }
+.motiv .kreis { right:clamp(16px,1.7vw,32px); height:42px; width:42px }
+.karte p { margin-top:17px; line-height:1.6; text-wrap:pretty; max-width:42ch }
 
-.hinweis { background: #fff3e0; border-left: 5px solid var(--akzent); padding: 15px 20px; border-radius: 6px; }
-.team { text-align: center; }
-.zurueck { text-align: center; margin-top: 40px; }
+/* Reisequiz und persönlicher Tipp */
+.quizrahmen,.tippbox { border-radius:18px; overflow:hidden; background:var(--flaeche) }
+.frage,.tippbox { display:grid; grid-template-columns:45% 1fr; min-height:385px }
+.quizfoto,.tippbox .zoom { min-height:100%; position:relative }
+.quizfoto img,.tippbox img { position:absolute; inset:0 }
+.spiel,.tippbox>div { padding:clamp(32px,4vw,70px); align-self:center }
+.spiel h3,.tippbox h2 { margin:13px 0 21px; font-size:clamp(31px,2.6vw,48px); line-height:1.12 }
+.antworten { display:grid; gap:10px }
+.antworten button { text-align:left; color:var(--titel); padding:11px 20px; border:1px solid var(--linie); border-radius:10px; transition:background .2s }
+.antworten button:hover,.antworten button:focus-visible { background:var(--papier); border-color:var(--akzent) }
+.meldung { font-weight:600; color:var(--akzent) }
+.auswertung p,.ergebnis p { margin:5px 0 24px }
+.quiz { margin-bottom:clamp(58px,6vw,105px) }
 
-footer { background: var(--dunkel); color: #cbd5e1; text-align: center; padding: 20px; font-size: 14px; }
+/* Die einzelnen Städte */
+.city .buhne { min-height:clamp(465px,59svh,720px); padding:140px 0 60px }
+.city .titeltext { max-width:47% }
+.city .titeltext p { margin-bottom:0; max-width:425px }
+.city .rubrik { color:var(--gold); margin-bottom:19px }
+.zurueck,.weiterreise a { font-size:16px; display:inline-flex; align-items:center; gap:11px }
+.zurueck { margin-bottom:42px }
+.zurueck:hover { color:var(--gold) }
+table { width:100%; border-collapse:collapse; text-align:left; border-bottom:1px solid var(--linie) }
+th { display:table-cell; padding-top:32px; font-size:11px; letter-spacing:.13em }
+td { font:normal clamp(19px,1.6vw,26px)/1.4 var(--serif); color:var(--titel); padding:4px 0 32px }
+.zoom { display:block; width:100%; position:relative; aspect-ratio:1.45; overflow:hidden; border-radius:13px; cursor:zoom-in }
+.zoom span { position:absolute; bottom:15px; right:15px; width:40px; height:40px; background:#06131fa6; color:white }
+.zoom .foto-palme { object-position:50% 58% }
+.zoom .foto-tor,.zoom .foto-rathaus,.zoom .foto-turm { object-position:50% 35% }
+.zoom .foto-saal { object-position:50% 8% }
+.beschreibung { padding-top:25px }
+.polnisch { display:flex; align-items:baseline; gap:12px; font-size:11px; letter-spacing:.105em }
+.polnisch span:first-child { font:italic 20px/1.2 var(--serif); letter-spacing:0 }
+.polnisch span+span { border-left:1px solid var(--linie); padding-left:12px }
+.beschreibung h3 { margin:10px 0 17px; font-size:clamp(27px,2.28vw,39px); line-height:1.14; hyphens:auto; overflow-wrap:anywhere }
+.beschreibung p,.tippbox p { text-wrap:pretty }
+.bau { font-size:15px; padding:5px 0 5px 17px; border-left:2px solid var(--akzent); margin-top:19px }
+.beschreibung details { margin-top:22px; border-top:1px solid var(--linie) }
+summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 0; list-style:none; color:var(--titel); font-weight:600; line-height:1.4 }
+summary::-webkit-details-marker { display:none }
+summary:hover,.weiterreise a:hover { color:var(--akzent) }
+summary svg { color:var(--akzent); transition:transform .2s }
+details[open] summary svg { transform:rotate(45deg) }
+a[target] { display:inline; color:var(--akzent); font-weight:500; text-decoration:underline; text-underline-offset:.2em; text-decoration-color:transparent; transition:text-decoration-color .2s }
+a[target]:hover { text-decoration-color:currentColor }
+a[target] svg { width:.95em; height:.95em; vertical-align:-.1em; margin-left:5px }
+.tippbox a,.beschreibung details a { display:inline-block; margin-top:14px }
+.tippbox .zoom { border-radius:0; aspect-ratio:auto }
+.quellen { border-block:1px solid var(--linie); margin-top:55px; padding:6px 0 }
+.quellen ul { list-style:none; padding:0 0 22px; columns:2 }
+.quellen li { padding:6px 0; break-inside:avoid }
+.weiterreise { display:flex; justify-content:space-between; align-items:center; padding:37px 0 66px; color:var(--titel) }
+.weiterreise a:last-child { font:italic 32px var(--serif) }
+.weiterreise svg { width:22px; color:var(--akzent) }
+dialog { background:#06131f; border:0; padding:0; border-radius:12px; color:#fff; max-width:95vw; max-height:96svh }
+dialog::backdrop { background:#030b11e8 }
+dialog form { position:absolute; top:12px; right:12px }
+dialog button { background:#081720a8 }
+dialog img { object-fit:contain; height:auto; max-width:93vw; max-height:78svh }
+dialog figcaption { padding:14px 20px; font-size:15px; max-width:min(86vw,700px) }
+html:has(dialog[open]) { overflow:hidden }
 
-@media (max-width: 600px) {
-  header { justify-content: center; }
-  .hero h1 { font-size: 32px; }
+/* Fußbereich */
+footer { border-top:1px solid var(--linie); background:var(--flaeche) }
+.team,.schluss { display:flex; justify-content:space-between; align-items:center; gap:20px }
+.team { padding:44px 0 30px }
+.team h2 { font-size:32px; margin-bottom:10px }
+.team p { font-size:16px; max-width:65ch }
+.team .kreis { border-color:var(--linie); flex-shrink:0; color:var(--akzent) }
+.team .kreis:hover { color:var(--sea) }
+.credits { border-top:1px solid var(--linie); font-size:15px }
+.credits summary { padding-block:21px }
+.credits p { margin-bottom:12px }
+.credits ul { padding:0 0 32px }
+.credits li { display:grid; grid-template-columns:1fr 1.5fr .65fr; gap:12px; padding:9px 0; border-bottom:1px solid var(--linie) }
+.credits li a:last-child { text-align:right }
+.schluss { border-top:1px solid var(--linie); padding:20px 0 25px; font-size:13px; letter-spacing:.03em }
+
+
+/* Tablet und Smartphone */
+@media(max-width:1100px) {
+  :root { --rand:5vw }
+  .tipps { grid-template-columns:1fr; gap:42px }
+  .tipp { display:grid; grid-template-columns:40% 1fr; gap:30px }
+  .tipp .zoom { aspect-ratio:1.04 }
+  .beschreibung { padding:0 }
+  .karte p { font-size:16px }
+  .motiv { aspect-ratio:1.02 }
+  .ort .rubrik { font-size:10px; letter-spacing:.11em }
+  .motiv .kreis { width:36px; height:36px }
+  .titeltext { max-width:50% }
+  .titeltext p { max-width:350px }
+  .city .titeltext p { max-width:360px }
+  .spiel,.tippbox>div { padding:32px }
+}
+@media(max-width:800px) {
+  .kopf { min-height:75px }
+  .logo svg { width:36px; height:36px }
+  .logo { gap:7px; font-size:22px }
+  .kopf nav { font-size:15px; gap:19px }
+  .modus { margin-left:18px; width:38px; height:38px }
+  .karten { gap:15px }
+  .ort .rubrik { letter-spacing:.06em }
+  .ort h3 { font-size:29px }
+  .motiv .kreis { top:13px; right:13px; background:#06131f6b }
+  .tipp { grid-template-columns:36% 1fr }
+  .tipp .zoom { aspect-ratio:.86 }
+  .frage,.tippbox { grid-template-columns:39% 1fr }
+  .titeltext p { max-width:315px }
+  .city h1 { font-size:69px }
+  .city .titeltext { max-width:57% }
+  .city .titeltext p { max-width:327px }
+  th { letter-spacing:.06em }
+  td { font-size:17px }
+}
+@media(max-width:680px) {
+  :root { --rand:6vw }
+  body { font-size:16px }
+  .kopf { min-height:70px }
+  .logo { font-size:clamp(18px,5.5vw,25px) }
+  .logo svg { width:31px; height:31px }
+  .modus { height:35px; width:35px; margin-left:5px }
+  .menutaste { display:grid; width:35px; height:35px; border:none; margin-left:9px }
+  .menutaste svg { width:25px; height:25px }
+  .menutaste[aria-expanded=true] .i-menu { display:none }
+  .menutaste[aria-expanded=true] .i-x { display:block }
+  .kopf nav { display:none; position:absolute; top:70px; inset-inline:var(--rand); padding:12px 23px; border-radius:0 0 15px 15px; background:var(--sea); box-shadow:0 16px 25px #02101933 }
+  .kopf nav.offen { display:grid; gap:0 }
+  .kopf nav a { width:100%; border-bottom:1px solid #ffffff24 }
+  .kopf nav a:last-child { border-bottom:0 }
+  .kopf nav a::after { display:none }
+  .kopf nav a[aria-current] { color:var(--gold) }
+  .buhne { min-height:clamp(600px,80svh,740px); padding:clamp(226px,31svh,300px) 0 103px; align-items:flex-end }
+  .ansicht { inset:0 0 31% }
+  .ansicht img { object-position:50% center }
+  .ansicht .foto-dach { object-position:50% 70% }
+  .ansicht .foto-blau { object-position:46% center }
+  .ansicht .foto-panorama { object-position:54% center }
+  .titel::before { background:linear-gradient(180deg,#06131fe6,rgba(6,19,31,.08) 21%,rgba(6,19,31,.12) 32%,rgba(8,23,32,.76) 51%,#081720 69%) }
+  .titeltext,.city .titeltext { max-width:100%; width:100% }
+  h1,.city h1 { font-size:clamp(59px,16.3vw,87px); line-height:.97; text-shadow:0 2px 12px #06131f66 }
+  .titeltext p,.city .titeltext p { font-size:17px; max-width:390px; margin:15px 0 20px; line-height:1.5 }
+  .gold { min-height:47px; font-size:15px; padding:12px 21px }
+  .bilderwahl { left:0; bottom:22px; flex-direction:row; align-items:center; justify-content:space-between; gap:7px }
+  .bildort { font-size:14px; gap:5px; line-height:1.35 }
+  .wechsel { gap:8px }
+  .wechsel .kreis { width:40px; height:40px }
+  .zaehler { font-size:12px; gap:4px }
+  .zaehler span { width:22px }
+  .ziele,.entdeckungen { padding-block:33px 46px }
+  .zeile { gap:16px; margin-bottom:22px }
+  .zeile svg { margin-left:-11px; width:16px }
+  h2 { font-size:clamp(34px,8.5vw,46px) }
+  .entdeckungen h2 { font-size:clamp(26px,7.5vw,36px) }
+  .karten,.tipps,.tipp,.frage,.tippbox { grid-template-columns:1fr; gap:0 }
+  .karten,.tipps { gap:31px }
+  .ort h3 { font-size:37px }
+  .ort { left:21px; bottom:20px }
+  .ort .rubrik { font-size:11px; letter-spacing:.15em }
+  .motiv { aspect-ratio:1.52 }
+  .motiv .kreis { width:40px; height:40px; top:auto; bottom:20px; right:21px }
+  .karte p { margin-top:11px; max-width:100% }
+  .quiz { margin-bottom:48px }
+  .quizfoto,.tippbox .zoom { aspect-ratio:1.8; min-height:0; width:100% }
+  .spiel,.tippbox>div { padding:25px }
+  .spiel h3,.tippbox h2 { font-size:28px }
+  .city .buhne { min-height:520px; padding:225px 0 25px }
+  .city .rubrik { margin-bottom:9px }
+  .zurueck { position:absolute; top:86px; left:0; margin-bottom:0; padding:6px 12px; border-radius:25px; background:#06131fbb; font-size:14px }
+  .city .titeltext { position:static }
+  table { display:grid; grid-template-columns:1fr auto; padding:22px 0 }
+  thead,tbody,tr { display:contents }
+  th,td { display:flex; align-items:center; height:36px; padding:0; font-size:16px }
+  th { grid-column:1; font-size:11px; letter-spacing:.08em }
+  td { grid-column:2; justify-content:flex-end; font-size:17px }
+  td:nth-child(1) { grid-row:1 }
+  td:nth-child(2) { grid-row:2 }
+  td:nth-child(3) { grid-row:3 }
+  td:nth-child(4) { grid-row:4 }
+  td:nth-child(5) { grid-row:5 }
+  .tipp .zoom { aspect-ratio:1.43 }
+  .beschreibung { padding-top:20px }
+  .beschreibung h3 { margin-bottom:12px; font-size:30px }
+  .quellen { margin-top:30px }
+  .quellen ul { columns:1 }
+  .weiterreise { padding:28px 0 42px }
+  .weiterreise a { font-size:14px; gap:6px }
+  .weiterreise a:last-child { font-size:24px }
+  .weiterreise svg { width:18px }
+  .team { align-items:flex-start }
+  .team .kreis { width:39px; height:39px }
+  .team h2 { font-size:27px }
+  .team p { font-size:15px }
+  .credits li { grid-template-columns:1fr auto; gap:4px; padding:14px 0 }
+  .credits li span { grid-area:2/1/3/3 }
+}
+@media(max-width:380px) {
+  .zaehler { display:none }
+  .weiterreise a { max-width:48% }
+  .logo svg { width:27px }
+  .menutaste { margin-left:4px }
+  th { font-size:10px }
+  td { font-size:15px }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *,*::before,*::after { transition:none !important; animation:none !important }
 }

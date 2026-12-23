@@ -1,102 +1,160 @@
 <!doctype html>
 <html lang="de">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Malbork – Städtereise Europa</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081720">
+    <meta name="description" content="Entdecke Poznań, Toruń und Malbork. Ein Reisemagazin mit Fotos, persönlichen Tipps und einem Quiz für deine Städtereise nach Polen.">
+    <title>Malbork · Städtereise Europa</title>
+    <link rel="stylesheet" href="style.css">
+    <noscript>
+      <style>
+        .menutaste, .modus, .wechsel, .quiz, .kopf a[data-nav="quiz"], .zoom span {display:none}
+        .zoom {cursor:default}
+        .ansicht {animation:none}
+        body main.stadt[hidden] {display:block !important}
+      </style>
+    </noscript>
   </head>
-  <body>
+  <body id="oben">
+    <a class="skip" href="#inhalt">Zum Inhalt</a>
     <header>
-      <a class="logo" href="index.html">Städtereise Europa</a>
-      <nav>
-        <a href="index.html">Start</a>
-        <a href="index.html#staedte">Städte</a>
-        <a href="index.html#team">Team</a>
-      </nav>
+      <div class="breite kopf">
+        <a class="logo" href="index.html"><svg aria-hidden="true" class="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-width=".8"/><path d="M12 .2V4m0 16v3.8M.2 12H4m16 0h3.8M5.5 5.5l13 13" stroke-width=".8"/><path d="M4.6 19.4 10 10l9.4-5.4L14 14Z" fill="var(--sea)" stroke-width=".8"/><path d="M10 10l9.4-5.4L14 14Z" fill="currentColor" stroke="none"/></svg><span>Städtereise <em>Europa</em></span></a>
+        <nav id="menu" aria-label="Hauptnavigation">
+          <a href="index.html" data-nav="start">Start</a>
+          <a href="index.html#staedte" data-nav="staedte">Städte</a>
+          <a href="index.html#quiz" data-nav="quiz">Reisequiz</a>
+          <a href="index.html#team" data-nav="team">Team</a>
+        </nav>
+        <button type="button" class="modus" aria-label="Helles Design einschalten"><svg aria-hidden="true" class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg><svg aria-hidden="true" class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+        <button type="button" class="menutaste" aria-label="Menü öffnen" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true" class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg aria-hidden="true" class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+      </div>
     </header>
-
-    <section class="hero klein">
-      <h1>Malbork</h1>
-      <p>
-        Entdecke Malbork und seine imposante mittelalterliche Ordensburg am Ufer
-        der Nogat. Tauche ein in eine faszinierende Welt aus Rittern, Geschichte
-        und Architektur.
-      </p>
-    </section>
-<p class="zurueck">
-  <a class="knopf" href="index.html#staedte">
-    Zurück zu allen Städten
-  </a>
-</p>
-    <main class="stadt">
-      <h2>Das Wichtigste in Kürze</h2>
-      <table>
-  <tr>
-    <th>Land</th>
-    <td>Polen</td>
-  </tr>
-  <tr>
-    <th>Einwohner</th>
-    <td>36.147 (Stand 2025)</td>
-  </tr>
-  <tr>
-    <th>Sprache</th>
-    <td>Polnisch</td>
-  </tr>
-  <tr>
-    <th>Anreise</th>
-    <td>Mit dem Auto, der Bahn oder dem Bus</td>
-  </tr>
-</table>
-
-     <h2>Drei Sehenswürdigkeiten</h2>
-
-<div class="tipps">
-  <div class="tipp">
-    <h3>Zamek w Malborku – Marienburg</h3>
-    <p>
-      Die imposante Ordensburg ist die größte
-      Backsteinburg der Welt und gehört seit 1997
-      zum UNESCO-Weltkulturerbe. Ihre mächtigen Mauern
-      und prächtigen Säle erzählen vom Mittelalter.
-    </p>
-  </div>
-
-  <div class="tipp">
-    <h3>Ratusz Staromiejski – Altes Rathaus</h3>
-    <p>
-      Das mittelalterliche Rathaus beeindruckt mit
-      seiner gotischen Architektur und kunstvollen
-      Fassade. Bis 1929 war es der Sitz der
-      Stadtverwaltung.
-    </p>
-  </div>
-
-  <div class="tipp">
-    <h3>Brama Garncarska – Töpfertor</h3>
-    <p>
-      Das historische Stadttor aus dem 14. Jahrhundert
-      war einst Teil der mittelalterlichen Stadtbefestigung.
-      Seine roten Backsteine und spitzen Torbögen
-      prägen bis heute das Stadtbild.
-    </p>
-  </div>
-</div>
-
-      <h2>Unser Tipp</h2>
-
-<p class="hinweis">
-  Bleib im Innenhof des Hochschlosses am historischen
-  Brunnen stehen und schau nach oben. Auf der Dachspitze
-  entdeckst du einen Pelikan mit seinen Jungen.
-  Findest du auch seinen versteckten Namen in der
-  hölzernen Brunnenkonstruktion?
-</p>
+    <div id="inhalt" tabindex="-1"></div>
+    <main id="malbork" class="stadt" data-page="malbork" tabindex="-1">
+      <section class="titel city">
+        <div class="ansicht"><img class="foto-panorama" src="bilder/panorama.jpg" width="1920" height="618" alt="Die Marienburg und ihre roten Dächer spiegeln sich in der Nogat" fetchpriority="high"></div>
+        <div class="breite buhne">
+          <div class="titeltext">
+            <a class="zurueck" href="index.html#staedte"><svg aria-hidden="true" class="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Alle Städte</a>
+            <span class="rubrik">Polen &nbsp; / &nbsp; Pommern</span>
+            <h1>Malbork</h1>
+            <p>Vom anderen Ufer der Nogat siehst du, wie weit sich die Marienburg am Fluss entlangzieht. Im Innenhof beginnt die Suche nach den kleinen Details.</p>
+          </div>
+        </div>
+      </section>
+      <div class="breite">
+        <table aria-label="Stadtinformationen zu Malbork">
+          <thead><tr><th>Land</th><th>Sprache</th><th>Einwohner (2025)</th><th>Fluss</th><th>Anreise</th></tr></thead>
+          <tbody><tr><td>Polen</td><td>Polnisch</td><td>36.147</td><td>Nogat</td><td>Bahn, Auto, Bus</td></tr></tbody>
+        </table>
+        <section class="entdeckungen">
+          <div class="zeile"><h2>Sehenswürdigkeiten</h2><span></span><svg aria-hidden="true" class="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1c1 8 3 10 11 11-8 1-10 3-11 11C11 15 9 13 1 12 9 11 11 9 12 1Z" fill="currentColor" stroke="none"/></svg></div>
+          <div class="tipps">
+          <article class="tipp">
+            <button type="button" class="zoom" aria-label="Foto vergrößern – Großer Remter"><img class="foto-saal" src="bilder/saal.jpg" width="960" height="720" alt="Verzweigtes Gewölbe über dem gefliesten Boden im Großen Remter der Marienburg" loading="lazy"><span><svg aria-hidden="true" class="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m-16 4v6h6M20 4l-6 6M4 20l6-6"/></svg></span></button>
+            <div class="beschreibung">
+              <div class="polnisch"><span>01</span> <span lang="pl">Zamek w Malborku</span></div>
+              <h3>Marienburg</h3>
+              <p>Die Backsteinburg des Deutschen Ordens gehört seit 1997 zum UNESCO-Welterbe. Im Großen Remter verzweigen sich die Rippen des Gewölbes wie Äste. Im Sommerremter trägt ein einziger Pfeiler die Decke.</p>
+              <details>
+                <summary>Wo steckt die Kanonenkugel?<svg aria-hidden="true" class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+                <p>Schau im Sommerremter über den Kamin an der Ostwand. Dort ist eine steinerne Kanonenkugel eingemauert. Der Legende nach schlug sie bei der Belagerung von 1410 genau hier ein.</p>
+                <a href="https://zamek.malbork.pl/wnetrze/letni-refektarz-2/" target="_blank" rel="noopener noreferrer">Zur Quelle<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              </details>
+            </div>
+          </article>
+          <article class="tipp">
+            <button type="button" class="zoom" aria-label="Foto vergrößern – Altes Rathaus"><img class="foto-rathaus" src="bilder/rathaus.jpg" width="500" height="631" alt="Das gotische Rathaus von Malbork" loading="lazy"><span><svg aria-hidden="true" class="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m-16 4v6h6M20 4l-6 6M4 20l6-6"/></svg></span></button>
+            <div class="beschreibung">
+              <div class="polnisch"><span>02</span> <span lang="pl">Ratusz Staromiejski</span></div>
+              <h3>Altes Rathaus</h3>
+              <p>Vom Burggelände führt der Weg zum alten Markt. An seiner Ostseite steht das gotische Rathaus. Geh ein paar Schritte zurück, damit du die breiten Bögen im Erdgeschoss und die schmalen Öffnungen im Giebel zugleich siehst.</p>
+              <details>
+                <summary>Wie lange tagte hier der Rat?<svg aria-hidden="true" class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+                <p>Bis 1929 nutzte die Stadt das alte Rathaus als Verwaltungssitz. So blieb das mittelalterliche Gebäude über Jahrhunderte ein Teil des städtischen Alltags.</p>
+                <a href="https://visitmalbork.pl/401%2CRATUSZ-STAROMIEJSKI.html" target="_blank" rel="noopener noreferrer">Zur Quelle<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              </details>
+            </div>
+          </article>
+          <article class="tipp">
+            <button type="button" class="zoom" aria-label="Foto vergrößern – Töpfertor"><img class="foto-tor" src="bilder/tor.jpg" width="500" height="750" alt="Das hohe Töpfertor aus rotem Backstein in Malbork" loading="lazy"><span><svg aria-hidden="true" class="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m-16 4v6h6M20 4l-6 6M4 20l6-6"/></svg></span></button>
+            <div class="beschreibung">
+              <div class="polnisch"><span>03</span> <span lang="pl">Brama Garncarska</span></div>
+              <h3>Töpfertor</h3>
+              <p>Am östlichen Rand der Altstadt steht das Töpfertor. Das fünfgeschossige Backsteintor war im 14. Jahrhundert Teil der Stadtbefestigung. Hoch über dem Durchgang wiederholen sich die spitzen Bögen in der Fassade.</p>
+              <details>
+                <summary>Wer schlief früher im Tor?<svg aria-hidden="true" class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+                <p>In den 1930er-Jahren war hier eine Jugendherberge untergebracht. Reisende konnten also mitten in der alten Stadtbefestigung übernachten.</p>
+                <a href="https://visitmalbork.pl/205%2CBRAMA-GARNCARSKA.html" target="_blank" rel="noopener noreferrer">Zur Quelle<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              </details>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="tippbox">
+          <button type="button" class="zoom" aria-label="Foto vergrößern – Brunnenfigur"><img class="foto-pelikan" src="bilder/pelikan.jpg" width="960" height="720" alt="Pelikan mit seinen Jungen auf der Brunnenspitze im Hochschloss" loading="lazy"><span><svg aria-hidden="true" class="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m-16 4v6h6M20 4l-6 6M4 20l6-6"/></svg></span></button>
+          <div>
+            <span class="rubrik">Unser Tipp</span>
+            <h2>Der Vogel auf dem Brunnen</h2>
+            <p>Bleib im Innenhof des Hochschlosses am historischen Brunnen stehen und schau nach oben. Auf der Dachspitze sitzt ein Pelikan mit seinen Jungen. Findest du auch seinen versteckten Namen in der hölzernen Brunnenkonstruktion?</p>
+            <a href="https://bip.zamek.malbork.pl/attachments/download/724#page=7" target="_blank" rel="noopener noreferrer">Mehr dazu<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </section>
+        <details class="quellen">
+          <summary>Quellen und Reiseinformationen <svg aria-hidden="true" class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <ul>
+          <li><a href="https://zamek.malbork.pl/wnetrze/letni-refektarz-2/" target="_blank" rel="noopener noreferrer">Marienburg<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://visitmalbork.pl/401%2CRATUSZ-STAROMIEJSKI.html" target="_blank" rel="noopener noreferrer">Altes Rathaus<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://visitmalbork.pl/205%2CBRAMA-GARNCARSKA.html" target="_blank" rel="noopener noreferrer">Töpfertor<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://bip.zamek.malbork.pl/attachments/download/724#page=7" target="_blank" rel="noopener noreferrer">Der Vogel auf dem Brunnen<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://zamek.malbork.pl/wizyta/" target="_blank" rel="noopener noreferrer">Besuchsplanung im Burgmuseum<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://publikacje.new.stat.gov.pl/sites/default/files/2026-11/Rocznik_Demograficzny_2026_PL.pdf" target="_blank" rel="noopener noreferrer">Einwohnerzahl · GUS, 31.12.2025<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          </ul>
+        </details>
+        <nav class="weiterreise" aria-label="Weiterreisen">
+          <a href="index.html#staedte"><svg aria-hidden="true" class="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Zurück zu allen Städten</a>
+          <a href="poznan.html">Poznań <svg aria-hidden="true" class="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </nav>
+      </div>
     </main>
-
-    <footer>
-      Städtereise Europa · Gruppenarbeit TQ3 · Alle Angaben ohne Gewähr
+    <footer id="team">
+      <div class="breite">
+        <div class="team">
+          <div><h2>Unser Team</h2>
+          <p>Wir haben diese Städtereise als Gruppenarbeit in der TQ3 mit HTML, CSS, Git und GitHub gestaltet.</p></div>
+          <a class="kreis" href="#oben" aria-label="Nach oben"><svg aria-hidden="true" class="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+        </div>
+        <details class="credits">
+          <summary>Bildnachweise und Lizenzen <svg aria-hidden="true" class="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <p>Fotos über Wikimedia Commons. Die Links führen zum jeweiligen Original und zur Lizenz. Die Bilder erscheinen je nach Bildschirmgröße im Ausschnitt.</p>
+          <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Ratusz_w_Poznaniu_o_poranku_z_lotu_ptaka%2C_23.10.2025.jpg" target="_blank" rel="noopener noreferrer">Rathaus im Morgengrauen<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Lesiex</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Stary_Rynek_Pozna%C5%84.jpg" target="_blank" rel="noopener noreferrer">Alter Markt<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Historia3012</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Kozio%C5%82ki_na_ratuszu.jpg" target="_blank" rel="noopener noreferrer">Rathausziegen<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Radomił Binek</span><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Poznan_Ostr%C3%B3w_Tumski.jpg" target="_blank" rel="noopener noreferrer">Dominsel<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Maciek Nowaczyk / Pixabay</span><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Teich_im_Palmenhaus.jpg" target="_blank" rel="noopener noreferrer">Seerosenteich<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Mascarada17</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Polish_St._Martin%27s_croissant_%28Rogal_%C5%9Bwi%C4%99tomarci%C5%84ski%29.jpg" target="_blank" rel="noopener noreferrer">Martinshörnchen<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Polonist / Kasia Kronenberger</span><a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Toru%C5%84_-_Old_Town_by_night_01.jpg" target="_blank" rel="noopener noreferrer">Toruń bei Nacht<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Lestat (Jan Mehlich)</span><a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Torun_Panorama_2016.jpg" target="_blank" rel="noopener noreferrer">Weichselpanorama<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>TruthSeekerPL</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Dom_Kopernika_w_Toruniu_%281%29.jpg" target="_blank" rel="noopener noreferrer">Kopernikushaus<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Darekm135</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Leaning_Tower%2C_Torun.jpg" target="_blank" rel="noopener noreferrer">Schiefer Turm<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Photograph by Mike Peel (www.mikepeel.net).</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Toru%C5%84skie_pierniki_02.jpg" target="_blank" rel="noopener noreferrer">Thorner Lebkuchen<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Bd161153</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Malbork_zamek_01.jpg" target="_blank" rel="noopener noreferrer">Marienburg<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Andrzej Otrębski</span><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Malbork-refektarz.jpg" target="_blank" rel="noopener noreferrer">Großer Remter<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Kudak</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Malbork_ratusz_001.jpg" target="_blank" rel="noopener noreferrer">Altes Rathaus<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Аимаина хикари</span><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Malbork_Brama_Garncarska_3.jpg" target="_blank" rel="noopener noreferrer">Töpfertor<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Andrzej Otrębski</span><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Malbork_-_Figura_pelikana_na_zamkowej_studni.JPG" target="_blank" rel="noopener noreferrer">Brunnenfigur<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Lestat (Jan Mehlich)</span><a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.5<svg aria-hidden="true" class="i-visit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          </ul>
+        </details>
+        <div class="schluss"><span>Städtereise Europa · Polen</span><span>LF9 &nbsp; / &nbsp; TQ3</span></div>
+      </div>
     </footer>
+    <dialog aria-label="Fotoansicht">
+      <form method="dialog"><button class="kreis" aria-label="Foto schließen"><svg aria-hidden="true" class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form>
+      <figure><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><figcaption></figcaption></figure>
+    </dialog>
+    <script src="script.js"></script>
   </body>
 </html>
